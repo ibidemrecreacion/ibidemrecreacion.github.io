@@ -3,22 +3,20 @@
 <head>
 
     <meta charset="UTF-8">
-    <!-- Content-Security-Policy: orígenes verificados contra index.html y datos.json -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.jsdelivr.net https://img.youtube.com https://upload.wikimedia.org; connect-src 'self' https://cloud.umami.is; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self';">
     <!-- Google Search Console — sustituye TU_GSC_CODE por el código de verificación -->
     <meta name="google-site-verification" content="xn-YNmbYtOPwwlRvwlo1hR27TZsmoAvJLth5WbB9vIo">
     <meta name="theme-color" content="#9A2A2A">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Ibidem: Recreación Histórica</title>
-    <meta name="description" content="Asociación de recreación histórica de Puente Genil: vida cotidiana de la Antigüedad romana y tardoantigua en museos y yacimientos de Andalucía.">
+    <meta name="description" content="Asociación de recreación histórica dedicada a la reconstrucción minuciosa de la vida civil romana.">
     <link rel="canonical" href="https://ibidemrecreacion.es/">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ibidemrecreacion.es/">
     <meta property="og:title" content="Ibidem: Recreación Histórica">
-    <meta property="og:description" content="Asociación de recreación histórica de Puente Genil: vida cotidiana de la Antigüedad romana y tardoantigua en museos y yacimientos de Andalucía.">
+    <meta property="og:description" content="Asociación dedicada a la reconstrucción minuciosa de la vida civil romana.">
     <meta property="og:image" content="https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/General/Pepe_Larario_og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -26,7 +24,7 @@
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://ibidemrecreacion.es/">
     <meta property="twitter:title" content="Ibidem: Recreación Histórica">
-    <meta property="twitter:description" content="Asociación de recreación histórica de Puente Genil: vida cotidiana de la Antigüedad romana y tardoantigua en museos y yacimientos de Andalucía.">
+    <meta property="twitter:description" content="Asociación dedicada a la reconstrucción minuciosa de la vida civil romana.">
     <meta property="twitter:image" content="https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/General/Pepe_Larario_og.jpg">
 
     <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/General/Logos/svg/Ibidem_logo_nuevo_rojo.svg">
@@ -84,6 +82,11 @@
         a { transition: color 0.3s ease; }
         a:hover { color: var(--color-pompeyano); }
 
+        .nav-sub { display: none; }
+        @media (min-width: 1024px) {
+            .nav-sub { display: block; font-family: 'Lato', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0; text-transform: none; text-align: center; color: var(--color-bronce-text); }
+        }
+
         .main-header {
             background-color: rgba(245, 239, 227, 0.98);
             border-bottom: 3px double var(--color-pompeyano);
@@ -99,34 +102,6 @@
             border-color: var(--color-pompeyano);
             background-color: #fffdf9;
             box-shadow: 4px 4px 0px rgba(154, 42, 42, 0.1);
-        }
-
-        /* Texto corrido: justificado con partición silábica (html lang="es") */
-        .text-reading, .text-reading p, .text-justify, .justify-text, .ficha-texto {
-            text-align: justify;
-            hyphens: auto;
-            -webkit-hyphens: auto;
-            hyphenate-limit-chars: 6 3 3;
-            overflow-wrap: break-word;
-        }
-
-        /* Home: hero sin degradados + fichas de pieza (Manual de Identidad, Anexo II) */
-        .home-hero-img { width: 100%; height: 55vh; background-size: cover; background-position: center; border-bottom: 3px solid var(--color-pompeyano); }
-        .home-hero-quote { max-width: 56rem; margin: 2.5rem auto 0; padding: 0 1.5rem; }
-        .home-hero-text { font-family: 'Merriweather', serif; font-style: italic; font-size: 1.5rem; line-height: 1.6; color: var(--color-texto); border-left: 3px solid var(--color-pompeyano); padding-left: 1.25rem; }
-        .home-hero-author { font-family: 'Lato', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-bronce-text); margin: 0.9rem 0 0 1.5rem; }
-        @media (min-width: 768px) { .home-hero-img { height: 70vh; } .home-hero-text { font-size: 1.875rem; } }
-        .fichas-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
-        .ficha { padding: 0; }
-        .ficha + .ficha { border-top: 1px solid rgba(122, 122, 82, 0.35); margin-top: 2rem; padding-top: 2rem; }
-        .ficha-titulo { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3; color: var(--color-pompeyano); margin-bottom: 1rem; }
-        .ficha-titulo a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
-        .ficha-titulo a:hover { color: var(--color-pompeyano); border-bottom-color: var(--color-pompeyano); }
-        .ficha-texto { font-family: 'Merriweather', serif; font-size: 0.95rem; line-height: 1.8; color: var(--color-texto); }
-        @media (min-width: 768px) {
-            .fichas-grid { grid-template-columns: repeat(3, 1fr); }
-            .ficha + .ficha { border-top: 0; margin-top: 0; padding-top: 0; border-left: 1px solid rgba(122, 122, 82, 0.35); padding-left: 2rem; }
-            .ficha:not(:last-child) { padding-right: 2rem; }
         }
 
         .separator-bronce {
@@ -204,7 +179,7 @@
         .toc-details[open] .toc-chevron { transform: rotate(90deg); }
     </style>
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ibidem Recreación Histórica","url":"https://ibidemrecreacion.es/","email":"ibidemrecreacion@gmail.com","taxID":"G14974489","address":{"@type":"PostalAddress","addressLocality":"Puente Genil","addressRegion":"Andalucía","addressCountry":"ES"},"areaServed":"Andalucía","sameAs":["https://www.facebook.com/ibidem.ibidem/","https://www.instagram.com/ibidemrecreacion/"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ibidem Recreación Histórica","url":"https://ibidemrecreacion.es/","email":"ibidemrecreacion@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Puente Genil","addressRegion":"Andalucía","addressCountry":"ES"},"areaServed":"Andalucía","sameAs":["https://www.facebook.com/ibidem.ibidem/","https://www.instagram.com/ibidemrecreacion/"]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ibidem Recreación Histórica","url":"https://ibidemrecreacion.es/"}</script>
 
     <!-- Umami Analytics — sin cookies, sin banner RGPD -->
@@ -336,30 +311,37 @@ const navigate = path => {
 const NAV_ITEMS = [{
   key: 'home',
   label: 'DOMVS',
+  short: 'Inicio',
   subtitle: 'Inicio'
 }, {
   key: 'nostri',
   label: 'NOSTRI',
+  short: 'Historia',
   subtitle: 'Nuestra Historia'
 }, {
   key: 'fasti',
   label: 'EVENTA',
+  short: 'Actividades',
   subtitle: 'Actividades'
 }, {
   key: 'imagina',
   label: 'IMAGINES',
+  short: 'Galerías',
   subtitle: 'Archivo Visual'
 }, {
   key: 'officina',
   label: 'OFFICINA',
+  short: 'Talleres',
   subtitle: 'Arqueología Experimental'
 }, {
   key: 'tabularium',
   label: 'ARCHIVVM',
+  short: 'Artículos',
   subtitle: 'Archivo y Artículos'
 }, {
   key: 'civitas',
   label: 'CONTACTVS',
+  short: 'Contacto',
   subtitle: 'Contacto'
 }];
 const EXTENDED_DESCRIPTIONS = {
@@ -373,7 +355,7 @@ const LEGAL_TEXTS = {
     title: "Aviso Legal",
     content: `TITULAR Y DATOS DE CONTACTO
 
-En cumplimiento de lo dispuesto en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa que el presente sitio web es titularidad de la Asociación Cultural IBIDEM (CIF G14974489), entidad sin ánimo de lucro con domicilio en Andalucía (España) y dirección electrónica de contacto: ibidemrecreacion@gmail.com.
+En cumplimiento de lo dispuesto en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa que el presente sitio web es titularidad de la Asociación Cultural IBIDEM, entidad sin ánimo de lucro con domicilio en Andalucía (España) y dirección electrónica de contacto: ibidemrecreacion@gmail.com.
 
 PROPIEDAD INTELECTUAL E INDUSTRIAL
 
@@ -393,7 +375,7 @@ El presente Aviso Legal se rige íntegramente por la legislación española vige
     title: "Política de Privacidad",
     content: `RESPONSABLE DEL TRATAMIENTO
 
-Asociación Cultural IBIDEM (CIF G14974489) · ibidemrecreacion@gmail.com · Andalucía, España
+Asociación Cultural IBIDEM · ibidemrecreacion@gmail.com · Andalucía, España
 
 DATOS QUE RECOGEMOS Y CON QUÉ FINALIDAD
 
@@ -401,19 +383,7 @@ Contacto por correo electrónico: este sitio no dispone de formulario de contact
 
 Base jurídica: consentimiento del interesado, prestado voluntariamente al redactar y enviar el correo (art. 6.1.a RGPD).
 
-Datos de navegación: este sitio no utiliza cookies propias ni de terceros con fines analíticos o publicitarios. No se instala ningún identificador en tu dispositivo ni se realiza seguimiento entre sesiones.
-
-USO DE IMÁGENES Y DERECHOS DE LOS INTERESADOS
-
-IBIDEM realiza documentación gráfica de sus actividades de recreación histórica con fines divulgativos y de archivo, parte de la cual se publica en la sección Imagines de esta web.
-
-Uso de imágenes generales: de acuerdo a la legislación vigente, priorizaremos planos generales donde la afluencia de público sea accesoria a la actividad. Se evitarán primeros planos de espectadores sin consentimiento expreso.
-
-Protección del menor: es política inquebrantable de IBIDEM no publicar rostros reconocibles de menores. Cualquier fotografía de alto valor divulgativo que incluya a un niño será desenfocada antes de su difusión, salvo autorización escrita de los tutores legales.
-
-Aviso de captación (texto también presente en la señalética física de nuestras actividades): «La asociación cultural Ibidem realiza documentación gráfica con fines divulgativos y de archivo. El acceso al área de respeto implica la aceptación de la posible aparición accesoria en dichos materiales. Si desea revocar este consentimiento, comuníquelo al personal técnico».
-
-Derecho al olvido: cualquier persona podrá solicitar la retirada inmediata de su imagen de nuestros canales, incluida esta web, mediante comunicación formal a ibidemrecreacion@gmail.com.
+Datos de navegación: este sitio mide las visitas de forma agregada con Umami, un servicio de analítica que no utiliza cookies. No se emplean cookies propias ni de terceros con fines publicitarios.
 
 TUS DERECHOS
 
@@ -421,7 +391,7 @@ Puedes ejercer los derechos de acceso, rectificación, supresión, limitación, 
 
 MODIFICACIONES
 
-Nos reservamos el derecho de actualizar esta política. Última actualización: 2026-07-19`
+Nos reservamos el derecho de actualizar esta política. Última actualización: 2026-12-23`
   },
   accesibilidad: {
     title: "Declaración de Accesibilidad",
@@ -778,7 +748,7 @@ const LegalModal = ({
   }, title), React.createElement("div", {
     className: "overflow-y-auto flex-grow"
   }, React.createElement("p", {
-    className: "font-merriweather text-sm text-texto leading-relaxed whitespace-pre-line justify-text"
+    className: "font-merriweather text-sm text-texto leading-relaxed whitespace-pre-line"
   }, content))));
 };
 const PageHome = ({
@@ -799,7 +769,7 @@ const PageHome = ({
     )).slice(0, 8);
     const faqs = [
       { q: "¿Qué es Ibidem Recreación Histórica?", a: data.home.intro },
-      { q: "¿Qué aspectos de la historia trabaja Ibidem?", a: pilarText("Intrahistoria") },
+      { q: "¿Qué diferencia a Ibidem de otros grupos de recreación histórica?", a: pilarText("Historia habitada") },
       { q: "¿Cómo garantiza Ibidem el rigor histórico de sus recreaciones?", a: pilarText("Rigor arqueológico") },
       { q: "¿Qué tipo de actividades organiza Ibidem?", a: pilarText("Vocación didáctica") },
       {
@@ -834,43 +804,46 @@ const PageHome = ({
       if (el) el.remove();
     };
   }, [data]);
-  return React.createElement("div", {
-  className: "fade-in"
-}, React.createElement("section", {
-  className: "w-full mb-16"
-}, React.createElement("div", {
-  className: "home-hero-img",
-  "aria-hidden": "true",
-  style: {
-    backgroundImage: `url(${data.general.heroImageHome})`
-  }
-}), React.createElement("div", {
-  className: "home-hero-quote"
-}, React.createElement("h1", {
-  className: "home-hero-text"
-}, data.home.heroTitle), data.home.heroAuthor && React.createElement("p", {
-  className: "home-hero-author"
-}, data.home.heroAuthor))), React.createElement("section", {
-  className: "max-w-3xl mx-auto mb-20 px-6 text-center"
-}, React.createElement("p", {
-  className: "text-xl md:text-2xl text-texto leading-relaxed font-merriweather font-light justify-text"
-}, data.home.intro), React.createElement("div", {
-  className: "separator-bronce mt-8"
-})), React.createElement(SectionHeader, {
-  title: "FVNDAMENTA",
-  subtitle: "Nuestros Pilares"
-}), React.createElement("div", {
-  className: "fichas-grid mb-20 px-6 max-w-6xl mx-auto"
-}, data.home.pilares.map((pilar, index) => React.createElement("article", {
-  key: index,
-  className: "ficha"
-}, React.createElement("h3", {
-  className: "ficha-titulo"
-}, React.createElement("a", {
-  href: `/${pilar.linkTo}`
-}, pilar.title)), React.createElement("p", {
-  className: "ficha-texto"
-}, pilar.text)))));
+  const h = React.createElement;
+  const CDN = 'https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/';
+  const hacemos = [
+    ['Funerales', 'Funus/Monturque/2025/Funus011.webp', 'FVNVS: EL RITO FUNERARIO'],
+    ['Bodas', 'Nvptiae_in_vicvs/Cordoba/2014/Nuptiae_Cordoba_2014_08.webp', 'NVPTIAE: EL RITVAL DEL MATRIMONIO'],
+    ['Nacimientos', 'Mujer_villa/FA/2022/Mujer_villa_FA_22_11.webp', 'Dies lvstricvs. Cómo nacer en Roma'],
+    ['Banquetes', 'Heliogabalo/Cordoba/2024/Heliogabalo_CO_24_01.webp', 'LAS ROSAS DE HELIOGÁBALO']
+  ];
+  const lugares = ['Museo Arqueológico de Sevilla', 'Museo Arqueológico de Córdoba', 'Museo de Antequera', 'Conjunto Arqueológico de Itálica', 'Villa romana de Fuente Álamo', 'MARQ (Alicante)', 'Tarraco Viva', 'Circo Máximo de Roma'];
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const proximas = (Array.isArray(data.fasti) ? data.fasti : []).filter(e => parseDate(e.date) >= hoy).sort((x, y) => parseDate(x.date) - parseDate(y.date)).slice(0, 3);
+  const titulo = t => h("h2", { className: "font-cinzel text-2xl font-bold text-pompeyano mb-6" }, t);
+  const enlace = (href, t) => h("a", { href: href, className: "font-lato text-sm font-bold text-pompeyano underline" }, t);
+  return h("div", { className: "fade-in" },
+    h("section", { className: "relative h-[60vh] md:h-[75vh] w-full mb-12 bg-texto border-b-4 border-pompeyano" },
+      h("div", { className: "absolute inset-0 bg-cover bg-center opacity-70", style: { backgroundImage: `url(${data.general.heroImageHome})` } }),
+      h("div", { className: "absolute bottom-0 left-0 w-full p-6 md:p-16 bg-gradient-to-t from-black/90 to-transparent" },
+        h("h1", { className: "font-cinzel text-2xl md:text-4xl font-bold text-white leading-snug mb-3" }, "Recreación histórica de la vida civil romana"),
+        h("p", { className: "font-merriweather italic text-sm md:text-xl text-pergamino max-w-3xl" }, data.home.heroTitle))),
+    h("div", { className: "max-w-5xl mx-auto px-6" },
+      h("p", { className: "max-w-3xl mx-auto text-lg md:text-xl leading-relaxed text-center mb-16" }, data.home.intro),
+      proximas.length > 0 && h("section", { className: "mb-16" }, titulo("Próximas actividades"),
+        proximas.map(e => h("p", { key: e.id, className: "border-b border-bronce/30 py-3" }, h("strong", null, e.date), ". ", e.title, e.location.locality ? `, ${e.location.locality}` : ''))),
+      h("section", { className: "mb-16" }, titulo("Qué hacemos"),
+        h("div", { className: "grid md:grid-cols-2 gap-6 mb-6" }, hacemos.map(([nombre, foto, act]) =>
+          h("a", { key: nombre, href: `/activity/${encodeURIComponent(act)}`, className: "block group" },
+            h("div", { className: "aspect-[4/3] overflow-hidden" }, h("img", { src: CDN + foto, alt: `${nombre}: recreación de Ibidem`, loading: "lazy", className: "w-full h-full object-cover" })),
+            h("span", { className: "block mt-2 font-cinzel text-lg font-bold group-hover:text-pompeyano" }, nombre)))),
+        enlace('/fasti', 'Ver todas las actividades')),
+      h("section", { className: "mb-16" }, titulo("Cómo trabajamos"),
+        data.home.pilares.map(pilar => h("div", { key: pilar.title, className: "border-t border-bronce/30 py-5" },
+          h("h3", { className: "font-cinzel text-lg font-bold mb-2" }, pilar.title),
+          h("p", { className: "text-sm leading-relaxed mb-2" }, pilar.text),
+          enlace(`/${pilar.linkTo}`, pilar.linkTo === 'tabularium' ? 'Leer los artículos' : pilar.linkTo === 'imagina' ? 'Ver las galerías' : 'Ver las actividades')))),
+      h("section", { className: "mb-16" }, titulo("Dónde hemos estado"),
+        h("ul", { className: "grid md:grid-cols-2 gap-2 font-merriweather" }, lugares.map(l => h("li", { key: l }, l)))),
+      h("section", { className: "text-center border-y border-bronce/30 py-10" },
+        titulo("¿Tienes un museo, yacimiento o evento?"),
+        enlace('/civitas', 'Escríbenos'))));
 };
 const PageNostri = ({
   data
@@ -975,7 +948,7 @@ const ActCard = ({
   }, act.lastEvent.date), !showCountdown && React.createElement("div", {
     className: "mb-4"
   }), React.createElement("div", {
-    className: "font-merriweather text-sm text-gray-700 leading-relaxed mb-6 line-clamp-4 flex-grow justify-text",
+    className: "font-merriweather text-sm text-gray-700 leading-relaxed mb-6 line-clamp-4 flex-grow",
     dangerouslySetInnerHTML: {
       __html: parseMarkdown(act.descripcion.substring(0, 200) + '...')
     }
@@ -2291,7 +2264,7 @@ const PageImagina = ({
       }
     }, getYouTubeId(lbImg.src) ? React.createElement("iframe", {
       key: lbImg.src,
-      src: `https://www.youtube-nocookie.com/embed/${getYouTubeId(lbImg.src)}?autoplay=1&rel=0`,
+      src: `https://www.youtube.com/embed/${getYouTubeId(lbImg.src)}?autoplay=1&rel=0`,
       title: lbImg.caption || 'V\xEDdeo',
       allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
       allowFullScreen: true,
@@ -2839,7 +2812,7 @@ const PageOfficina = ({
       }
     }, getYouTubeId(lbImg.src) ? React.createElement("iframe", {
       key: lbImg.src,
-      src: `https://www.youtube-nocookie.com/embed/${getYouTubeId(lbImg.src)}?autoplay=1&rel=0`,
+      src: `https://www.youtube.com/embed/${getYouTubeId(lbImg.src)}?autoplay=1&rel=0`,
       title: lbImg.caption || 'V\xEDdeo',
       allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
       allowFullScreen: true,
@@ -2986,7 +2959,7 @@ const PageOfficina = ({
       title: selected.title,
       subtitle: selected.categoria || 'Arqueolog\xEDa experimental'
     }), selected.desc && React.createElement("p", {
-      className: "max-w-2xl mx-auto text-center font-merriweather text-sm text-gray-600 italic -mt-6 mb-10 px-4 justify-text"
+      className: "max-w-2xl mx-auto text-center font-merriweather text-sm text-gray-600 italic -mt-6 mb-10 px-4"
     }, selected.desc), React.createElement("div", {
       className: "flex justify-center items-center gap-5 mb-10"
     }, SHARE_LINKS.map(s => React.createElement("a", {
@@ -3072,7 +3045,7 @@ const PageOfficina = ({
     title: "OFFICINA",
     subtitle: "Arqueolog\xEDa Experimental"
   }), React.createElement("p", {
-    className: "max-w-2xl mx-auto text-center font-merriweather text-base text-gray-700 leading-relaxed mb-10 px-2 justify-text"
+    className: "max-w-2xl mx-auto text-center font-merriweather text-base text-gray-700 leading-relaxed mb-10 px-2"
   }, "El taller es tan protagonista como la vitrina. Aqu\xED documentamos el proceso: el hilado y el tejido, la orfebrer\xEDa, la cer\xE1mica y el resto de oficios que sostienen cada recreaci\xF3n de Ibidem."), talleres.length > 0 && React.createElement("div", {
     className: "max-w-3xl mx-auto mb-10 px-0 flex flex-col sm:flex-row flex-wrap gap-3"
   }, React.createElement("div", {
@@ -3168,7 +3141,7 @@ const PageCivitas = ({
     className: "separator-bronce mb-6",
     "aria-hidden": "true"
   }), React.createElement("p", {
-    className: "font-merriweather text-base text-gray-700 leading-relaxed max-w-xl mx-auto justify-text"
+    className: "font-merriweather text-base text-gray-700 leading-relaxed max-w-xl mx-auto"
   }, "Para cualquier consulta, propuesta de colaboración o solicitud de contacto, puede escribirnos directamente a nuestro correo electrónico."), React.createElement("a", {
     href: `mailto:${data.general.email}?subject=Consulta%20%E2%80%94%20Ibidem%20Recreaci%C3%B3n%20Hist%C3%B3rica`,
     className: "inline-block mt-8 bg-pompeyano text-white font-cinzel text-sm font-bold py-4 px-12 hover:bg-red-900 transition-colors tracking-widest"
@@ -3296,7 +3269,7 @@ const App = () => {
   useEffect(() => {
     if (!data) return;
     const siteName = "Ibidem Recreación Histórica";
-    const siteDesc = "Asociación de recreación histórica de Puente Genil: vida cotidiana de la Antigüedad romana y tardoantigua en museos y yacimientos de Andalucía.";
+    const siteDesc = "Asociación dedicada a la reconstrucción minuciosa de la vida civil romana.";
     const siteImage = "https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/General/Pepe_Larario_og.jpg";
     let title = siteName;
     let desc = siteDesc;
@@ -3308,6 +3281,16 @@ const App = () => {
         desc = art.summary || art.intro?.substring(0, 160) || siteDesc;
         image = art.img || siteImage;
       }
+    } else if (page === 'imagina' && params.id && (data.imagina || []).some(a => a.id == params.id)) {
+      const alb = data.imagina.find(a => a.id == params.id);
+      title = `${alb.eventTitle} — ${siteName}`;
+      desc = [alb.eventTitle, alb.location && alb.location.place, alb.location && alb.location.locality, alb.date].filter(Boolean).join('. ');
+      image = alb.coverImage || siteImage;
+    } else if (page === 'officina' && params.id && (data.officina || []).some(a => a.id == params.id)) {
+      const taller = data.officina.find(a => a.id == params.id);
+      title = `${taller.title} — ${siteName}`;
+      desc = (taller.desc || siteDesc).substring(0, 160);
+      image = taller.coverImage || siteImage;
     } else if (page === 'fasti') {
       title = `Eventa — ${siteName}`;
       desc = "Catálogo completo de actividades de recreación histórica romana de Ibidem.";
@@ -3430,7 +3413,9 @@ const App = () => {
     title: item.subtitle,
     "aria-current": page === item.key || item.key === 'home' && page === 'home' ? 'page' : undefined,
     className: `font-cinzel font-bold text-sm tracking-widest py-2 border-b-2 transition-all ${page === item.key ? 'text-pompeyano border-pompeyano' : 'text-texto border-transparent hover:text-pompeyano hover:border-bronce'}`
-  }, item.label))), React.createElement("button", {
+  }, item.label, React.createElement("span", {
+    className: "nav-sub"
+  }, item.short)))), React.createElement("button", {
     className: "md:hidden text-pompeyano p-2",
     onClick: () => setMobileMenu(true),
     "aria-label": "Abrir men\xFA de navegaci\xF3n",
@@ -3525,6 +3510,11 @@ const App = () => {
     onClick: () => setLegalModal('legal'),
     className: "hover:text-white underline"
   }, "Aviso Legal"), React.createElement("span", {
+    "aria-hidden": "true"
+  }, "|"), React.createElement("button", {
+    onClick: () => setLegalModal('privacidad'),
+    className: "hover:text-white underline"
+  }, "Privacidad"), React.createElement("span", {
     "aria-hidden": "true"
   }, "|"), React.createElement("button", {
     onClick: () => setLegalModal('accesibilidad'),
