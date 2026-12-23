@@ -87,6 +87,35 @@
             .nav-sub { display: block; font-family: 'Lato', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0; text-transform: none; text-align: center; color: var(--color-bronce-text); }
         }
 
+        .slide { transition: opacity 1.5s ease; }
+        .slide-on { animation: acercar 7s linear forwards; }
+        @keyframes acercar { to { transform: scale(1.08); } }
+        .pausado .slide { animation-play-state: paused; }
+        .pase-toggle { position: absolute; inset: 0; width: 100%; z-index: 1; color: #fff; font-size: 2.5rem; }
+        .pase-pie { z-index: 2; pointer-events: none; }
+        .pase-pie a { pointer-events: auto; }
+        .pase-toggle:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+        .etapa { position: relative; background: var(--color-texto); color: var(--color-pergamino); }
+        .etapa img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+        .etapa-texto { padding: 2rem 1.5rem 3rem; }
+        .etapa-latin { font-size: 0.85rem; }
+        .etapa-verbo { font-size: clamp(3rem, 11vw, 7rem); line-height: 1; margin-bottom: 1rem; }
+        .etapa a { text-decoration: underline; color: inherit; }
+        @media (min-width: 768px) {
+            .etapa { display: grid; grid-template-columns: 3fr 2fr; }
+            .etapa img { height: 100%; min-height: 32rem; aspect-ratio: auto; }
+            .etapa-texto { align-self: end; padding: 3rem; }
+            .etapa-verbo { font-size: clamp(3rem, 6vw, 5rem); }
+            .etapa:nth-child(even) { grid-template-columns: 2fr 3fr; }
+            .etapa:nth-child(even) img { order: 2; }
+        }
+        .etapa:nth-child(even) { background: var(--color-pompeyano); }
+        .pilares { display: grid; gap: 2.5rem; }
+        @media (min-width: 768px) { .pilares { grid-template-columns: repeat(3, 1fr); } }
+        .lugares { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 2.5rem; max-width: 56rem; margin: 0 auto; }
+        .cta { display: inline-block; border: 2px solid #fff; padding: 0.75rem 2.5rem; }
+        .cta:hover { background: #fff; }
+
         .main-header {
             background-color: rgba(245, 239, 227, 0.98);
             border-bottom: 3px double var(--color-pompeyano);
@@ -765,25 +794,26 @@ const Slideshow = ({ first }) => {
     { src: CDN + 'Galli/Gilena/2022/Galli_G_22_08.webp', name: 'Galli, adoradores de Cibeles', id: 61 }
   ];
   const [idx, setIdx] = useState(0);
-  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [quieto] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [paused, setPaused] = useState(quieto);
   useEffect(() => {
     if (paused) return;
     const t = setTimeout(() => setIdx((idx + 1) % slides.length), 5000);
     return () => clearTimeout(t);
   }, [idx, paused]);
   const actual = slides[idx];
-  return h("section", { className: "relative h-[60vh] md:h-[75vh] w-full mb-12 bg-texto overflow-hidden border-b-4 border-pompeyano", "aria-label": "Imágenes de nuestras actividades" },
+  return h("section", { className: "relative h-[60vh] md:h-[75vh] w-full mb-12 bg-texto overflow-hidden border-b-4 border-pompeyano" + (paused ? " pausado" : ""), "aria-label": "Imágenes de nuestras actividades" },
     slides.map((s, i) => h("img", {
       key: s.src,
       src: i <= idx + 1 ? s.src : undefined,
       alt: i === idx ? s.name || 'Recreación de Ibidem' : '',
       "aria-hidden": i !== idx,
-      className: "absolute inset-0 w-full h-full object-cover",
-      style: { opacity: i === idx ? 1 : 0, transition: 'opacity 1.5s ease' }
+      className: "slide absolute inset-0 w-full h-full object-cover" + (i === idx || i === (idx + slides.length - 1) % slides.length ? " slide-on" : ""),
+      style: { opacity: i === idx ? 1 : 0 }
     })),
-    h("div", { className: "absolute bottom-0 left-0 w-full p-6 pr-8 bg-gradient-to-t from-black/90 to-transparent flex justify-between items-baseline gap-4" },
-      actual.name ? h("a", { key: idx, href: `/imagina/${actual.id}`, className: "fade-in font-cinzel text-lg md:text-2xl text-white" }, actual.name) : h("span"),
-      h("button", { onClick: () => setPaused(!paused), className: "font-lato text-xs text-white underline shrink-0" }, paused ? 'Reproducir' : 'Pausar')));
+    h("button", { type: "button", className: "pase-toggle", onClick: () => setPaused(!paused), "aria-label": paused ? 'Reanudar el pase de imágenes' : 'Detener el pase de imágenes' }, paused && h("span", { "aria-hidden": "true" }, "▶")),
+    h("div", { className: "pase-pie absolute bottom-0 left-0 w-full p-6 pr-8 bg-gradient-to-t from-black/90 to-transparent flex justify-between items-baseline gap-4" },
+      actual.name ? h("a", { key: idx, href: `/imagina/${actual.id}`, className: "fade-in font-cinzel text-lg md:text-2xl text-white" }, actual.name) : h("span")));
 };
 const PageHome = ({
   data
@@ -853,16 +883,33 @@ const PageHome = ({
       h("p", { className: "max-w-2xl mx-auto italic text-center text-bronce-text mb-16" }, data.home.heroTitle),
       proximas.length > 0 && h("section", { className: "mb-16" }, titulo("Próximas actividades"),
         proximas.map(e => h("p", { key: e.id, className: "border-b border-bronce/30 py-3" }, h("strong", null, e.date), ". ", e.title, e.location.locality ? `, ${e.location.locality}` : ''))),
-      h("section", { className: "mb-16" }, titulo("Cómo trabajamos"),
-        data.home.pilares.map(pilar => h("div", { key: pilar.title, className: "border-t border-bronce/30 py-5" },
-          h("h3", { className: "font-cinzel text-lg font-bold mb-2" }, pilar.title),
-          h("p", { className: "text-sm leading-relaxed mb-2" }, pilar.text),
-          enlace(`/${pilar.linkTo}`, pilar.linkTo === 'tabularium' ? 'Leer los artículos' : pilar.linkTo === 'imagina' ? 'Ver las galerías' : 'Ver las actividades')))),
-      h("section", { className: "mb-16" }, titulo("Dónde hemos estado"),
-        h("ul", { className: "grid md:grid-cols-2 gap-2 font-merriweather" }, lugares.map(l => h("li", { key: l }, l)))),
-      h("section", { className: "text-center border-y border-bronce/30 py-10" },
-        titulo("¿Tienes un museo, yacimiento o evento?"),
-        enlace('/civitas', 'Escríbenos'))));
+      h("h2", { className: "font-cinzel text-2xl md:text-4xl font-bold text-center mb-4" }, "Una vida romana, de principio a fin")),
+    h("div", { className: "vida" }, [
+      ['Nacer', 'Dies lvstricvs', 'Mujer_villa/FA/2022/Mujer_villa_FA_22_07.webp', 55],
+      ['Casarse', 'Nvptiae', 'Festum/16_08_19/Festum_19_01.jpg', 5],
+      ['Celebrar', 'Convivivm', 'Heliogabalo/Cordoba/2024/Heliogabalo_CO_24_02.webp', 41],
+      ['Morir', 'Fvnvs', 'Funus/Monturque/2025/Funus016.webp', 75]
+    ].map(([verbo, latin, foto, id]) => {
+      const act = data.fasti.find(e => e.id === id);
+      return h("article", { key: verbo, className: "etapa" },
+        h("img", { src: 'https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/' + foto, alt: "", loading: "lazy" }),
+        h("div", { className: "etapa-texto" },
+          h("p", { className: "font-cinzel etapa-latin", lang: "la" }, latin),
+          h("h3", { className: "font-cinzel etapa-verbo" }, verbo),
+          act && h("p", { className: "mb-4" }, act.desc),
+          h("a", { href: `/activity/${encodeURIComponent(normalizeTitle(act ? act.title : latin))}` }, `Ver ${latin}`)));
+    })),
+    h("div", { className: "max-w-5xl mx-auto px-6 py-16 pilares" },
+      data.home.pilares.map(pilar => h("div", { key: pilar.title },
+        h("h2", { className: "font-cinzel text-xl font-bold text-pompeyano mb-3" }, pilar.title),
+        h("p", { className: "text-sm leading-relaxed mb-3" }, pilar.text),
+        enlace(`/${pilar.linkTo}`, pilar.linkTo === 'tabularium' ? 'Leer los artículos' : pilar.linkTo === 'imagina' ? 'Ver las galerías' : 'Ver las actividades')))),
+    h("section", { className: "bg-texto text-pergamino text-center py-16 px-6" },
+      h("h2", { className: "font-cinzel text-2xl font-bold mb-8" }, "Dónde hemos estado"),
+      h("ul", { className: "lugares font-cinzel" }, lugares.map(l => h("li", { key: l }, l)))),
+    h("section", { className: "bg-pompeyano text-white text-center py-16 px-6" },
+      h("h2", { className: "font-cinzel text-2xl font-bold mb-6" }, "¿Tienes un museo, yacimiento o evento?"),
+      h("a", { href: "/civitas", className: "cta font-cinzel font-bold" }, "Escríbenos")));
 };
 const PageNostri = ({
   data
@@ -3532,7 +3579,7 @@ const App = () => {
   }, "Accesibilidad")), React.createElement("p", {
     className: "font-lato text-xs text-gray-400 mb-3"
   }, romanDate()), React.createElement("p", {
-    className: "font-cinzel text-xs text-gray-500"
+    className: "font-cinzel text-xs text-gray-400"
   }, "\xA9 ", toRoman(new Date().getFullYear()), " IBIDEM. Todos los derechos reservados."))), legalModal && React.createElement(LegalModal, {
     type: legalModal,
     onClose: () => setLegalModal(null)
