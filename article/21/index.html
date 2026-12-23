@@ -751,6 +751,40 @@ const LegalModal = ({
     className: "font-merriweather text-sm text-texto leading-relaxed whitespace-pre-line"
   }, content))));
 };
+const Slideshow = ({ first }) => {
+  const h = React.createElement;
+  const CDN = 'https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/';
+  const slides = [
+    { src: first },
+    { src: CDN + 'Funus/Monturque/2025/Funus011.webp', name: 'Fvnvs: Morir en la Antigua Roma', id: 75 },
+    { src: CDN + 'Nvptiae_in_vicvs/Cordoba/2014/Nuptiae_Cordoba_2014_08.webp', name: 'Nupcias en la Antigüedad Tardía', id: 9 },
+    { src: CDN + 'Mujer_villa/FA/2022/Mujer_villa_FA_22_11.webp', name: 'La mujer en la villa romana', id: 59 },
+    { src: CDN + 'Heliogabalo/Cordoba/2024/Heliogabalo_CO_24_01.webp', name: 'Las rosas de Heliogábalo', id: 68 },
+    { src: CDN + 'Pugno/Herrera/2025/Pvgno_Herrera_25_01.webp', name: 'Pvgno, ergo svm', id: 73 },
+    { src: CDN + 'Adelfopoiesis/Cordoba/Adelfopoiesis_CO_25_01.webp', name: 'Adelfopoiesis', id: 72 },
+    { src: CDN + 'Galli/Gilena/2022/Galli_G_22_08.webp', name: 'Galli, adoradores de Cibeles', id: 61 }
+  ];
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => setIdx((idx + 1) % slides.length), 5000);
+    return () => clearTimeout(t);
+  }, [idx, paused]);
+  const actual = slides[idx];
+  return h("section", { className: "relative h-[60vh] md:h-[75vh] w-full mb-12 bg-texto overflow-hidden border-b-4 border-pompeyano", "aria-label": "Imágenes de nuestras actividades" },
+    slides.map((s, i) => h("img", {
+      key: s.src,
+      src: i <= idx + 1 ? s.src : undefined,
+      alt: i === idx ? s.name || 'Recreación de Ibidem' : '',
+      "aria-hidden": i !== idx,
+      className: "absolute inset-0 w-full h-full object-cover",
+      style: { opacity: i === idx ? 1 : 0, transition: 'opacity 1.5s ease' }
+    })),
+    h("div", { className: "absolute bottom-0 left-0 w-full p-6 pr-8 bg-gradient-to-t from-black/90 to-transparent flex justify-between items-baseline gap-4" },
+      actual.name ? h("a", { key: idx, href: `/imagina/${actual.id}`, className: "fade-in font-cinzel text-lg md:text-2xl text-white" }, actual.name) : h("span"),
+      h("button", { onClick: () => setPaused(!paused), className: "font-lato text-xs text-white underline shrink-0" }, paused ? 'Reproducir' : 'Pausar')));
+};
 const PageHome = ({
   data
 }) => {
@@ -805,13 +839,6 @@ const PageHome = ({
     };
   }, [data]);
   const h = React.createElement;
-  const CDN = 'https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/';
-  const hacemos = [
-    ['Funerales', 'Funus/Monturque/2025/Funus011.webp', 'FVNVS: EL RITO FUNERARIO'],
-    ['Bodas', 'Nvptiae_in_vicvs/Cordoba/2014/Nuptiae_Cordoba_2014_08.webp', 'NVPTIAE: EL RITVAL DEL MATRIMONIO'],
-    ['Nacimientos', 'Mujer_villa/FA/2022/Mujer_villa_FA_22_11.webp', 'Dies lvstricvs. Cómo nacer en Roma'],
-    ['Banquetes', 'Heliogabalo/Cordoba/2024/Heliogabalo_CO_24_01.webp', 'LAS ROSAS DE HELIOGÁBALO']
-  ];
   const lugares = ['Museo Arqueológico de Sevilla', 'Museo Arqueológico de Córdoba', 'Museo de Antequera', 'Conjunto Arqueológico de Itálica', 'Villa romana de Fuente Álamo', 'MARQ (Alicante)', 'Tarraco Viva', 'Circo Máximo de Roma'];
   const hoy = new Date();
   hoy.setHours(0, 0, 0, 0);
@@ -819,21 +846,13 @@ const PageHome = ({
   const titulo = t => h("h2", { className: "font-cinzel text-2xl font-bold text-pompeyano mb-6" }, t);
   const enlace = (href, t) => h("a", { href: href, className: "font-lato text-sm font-bold text-pompeyano underline" }, t);
   return h("div", { className: "fade-in" },
-    h("section", { className: "relative h-[60vh] md:h-[75vh] w-full mb-12 bg-texto border-b-4 border-pompeyano" },
-      h("div", { className: "absolute inset-0 bg-cover bg-center opacity-70", style: { backgroundImage: `url(${data.general.heroImageHome})` } }),
-      h("div", { className: "absolute bottom-0 left-0 w-full p-6 md:p-16 bg-gradient-to-t from-black/90 to-transparent" },
-        h("h1", { className: "font-cinzel text-2xl md:text-4xl font-bold text-white leading-snug mb-3" }, "Recreación histórica de la vida civil romana"),
-        h("p", { className: "font-merriweather italic text-sm md:text-xl text-pergamino max-w-3xl" }, data.home.heroTitle))),
+    h(Slideshow, { first: data.general.heroImageHome }),
     h("div", { className: "max-w-5xl mx-auto px-6" },
-      h("p", { className: "max-w-3xl mx-auto text-lg md:text-xl leading-relaxed text-center mb-16" }, data.home.intro),
+      h("h1", { className: "font-cinzel text-2xl md:text-4xl font-bold text-center mb-6" }, "Recreación histórica de la vida civil romana"),
+      h("p", { className: "max-w-3xl mx-auto text-lg md:text-xl leading-relaxed text-center mb-6" }, data.home.intro),
+      h("p", { className: "max-w-2xl mx-auto italic text-center text-bronce-text mb-16" }, data.home.heroTitle),
       proximas.length > 0 && h("section", { className: "mb-16" }, titulo("Próximas actividades"),
         proximas.map(e => h("p", { key: e.id, className: "border-b border-bronce/30 py-3" }, h("strong", null, e.date), ". ", e.title, e.location.locality ? `, ${e.location.locality}` : ''))),
-      h("section", { className: "mb-16" }, titulo("Qué hacemos"),
-        h("div", { className: "grid md:grid-cols-2 gap-6 mb-6" }, hacemos.map(([nombre, foto, act]) =>
-          h("a", { key: nombre, href: `/activity/${encodeURIComponent(act)}`, className: "block group" },
-            h("div", { className: "aspect-[4/3] overflow-hidden" }, h("img", { src: CDN + foto, alt: `${nombre}: recreación de Ibidem`, loading: "lazy", className: "w-full h-full object-cover" })),
-            h("span", { className: "block mt-2 font-cinzel text-lg font-bold group-hover:text-pompeyano" }, nombre)))),
-        enlace('/fasti', 'Ver todas las actividades')),
       h("section", { className: "mb-16" }, titulo("Cómo trabajamos"),
         data.home.pilares.map(pilar => h("div", { key: pilar.title, className: "border-t border-bronce/30 py-5" },
           h("h3", { className: "font-cinzel text-lg font-bold mb-2" }, pilar.title),
@@ -3384,16 +3403,7 @@ const App = () => {
   if (!data) return null;
   return React.createElement("div", {
     className: "flex flex-col min-h-screen"
-  }, React.createElement("div", {
-    className: "block bg-pergamino border-b border-bronce/15",
-    "aria-hidden": "true"
-  }, React.createElement("div", {
-    className: "container mx-auto px-4 sm:px-6 py-1.5 text-right"
-  }, React.createElement("span", {
-    className: "font-lato text-[9px] sm:hidden text-bronce-text uppercase tracking-[0.1em]"
-  }, romanDateShort()), React.createElement("span", {
-    className: "font-lato text-[10px] hidden sm:inline text-bronce-text uppercase tracking-[0.15em]"
-  }, romanDate()))), React.createElement("header", {
+  }, React.createElement("header", {
     className: "main-header sticky top-0 z-40 shadow-sm",
     role: "banner"
   }, React.createElement("div", {
@@ -3520,6 +3530,8 @@ const App = () => {
     onClick: () => setLegalModal('accesibilidad'),
     className: "hover:text-white underline"
   }, "Accesibilidad")), React.createElement("p", {
+    className: "font-lato text-xs text-gray-400 mb-3"
+  }, romanDate()), React.createElement("p", {
     className: "font-cinzel text-xs text-gray-500"
   }, "\xA9 ", toRoman(new Date().getFullYear()), " IBIDEM. Todos los derechos reservados."))), legalModal && React.createElement(LegalModal, {
     type: legalModal,
