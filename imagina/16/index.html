@@ -95,26 +95,31 @@
         .pase-pie { z-index: 2; pointer-events: none; }
         .pase-pie a { pointer-events: auto; }
         .pase-toggle:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
-        .etapa { position: relative; background: var(--color-texto); color: var(--color-pergamino); }
-        .etapa img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-        .etapa-texto { padding: 2rem 1.5rem 3rem; }
-        .etapa-latin { font-size: 0.85rem; }
-        .etapa-verbo { font-size: clamp(3rem, 11vw, 7rem); line-height: 1; margin-bottom: 1rem; }
-        .etapa a { text-decoration: underline; color: inherit; }
-        @media (min-width: 768px) {
-            .etapa { display: grid; grid-template-columns: 3fr 2fr; }
-            .etapa img { height: 100%; min-height: 32rem; aspect-ratio: auto; }
-            .etapa-texto { align-self: end; padding: 3rem; }
-            .etapa-verbo { font-size: clamp(3rem, 6vw, 5rem); }
-            .etapa:nth-child(even) { grid-template-columns: 2fr 3fr; }
-            .etapa:nth-child(even) img { order: 2; }
-        }
-        .etapa:nth-child(even) { background: var(--color-pompeyano); }
-        .pilares { display: grid; gap: 2.5rem; }
-        @media (min-width: 768px) { .pilares { grid-template-columns: repeat(3, 1fr); } }
-        .lugares { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 2.5rem; max-width: 56rem; margin: 0 auto; }
-        .cta { display: inline-block; border: 2px solid #fff; padding: 0.75rem 2.5rem; }
-        .cta:hover { background: #fff; }
+        .portada-pase { position: relative; }
+        .portada-pase section { margin-bottom: 0; }
+        .portada-titular { position: absolute; inset: 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; color: #fff; background: rgba(0,0,0,0.35); }
+        .portada-titular p { letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.75rem; }
+        .portada-titular h1 { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.15; max-width: 14em; }
+        .etapas { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 3px; }
+        .etapa { position: relative; display: block; aspect-ratio: 3/5; overflow: hidden; background: var(--color-texto); }
+        .etapa img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+        .etapa:hover img { transform: scale(1.05); }
+        .etapa-texto { position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 0.5rem 1.25rem; text-align: center; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,0.9)); }
+        .etapa-verbo { display: block; font-size: clamp(1.25rem, 2.6vw, 2rem); }
+        .etapa-latin { display: block; font-size: 0.75rem; font-style: italic; }
+        @media (min-width: 768px) { .etapas { grid-template-columns: repeat(4, 1fr); } }
+        .pepe { max-width: 60rem; margin: 6rem auto; padding: 0 1.5rem; text-align: center; }
+        .pepe img { width: 11rem; height: 11rem; object-fit: cover; border-radius: 50%; margin: 0 auto 2rem; }
+        .pepe blockquote { font-size: clamp(1.25rem, 3vw, 1.9rem); font-style: italic; line-height: 1.7; margin-bottom: 1.25rem; }
+        .pepe figcaption { color: var(--color-bronce-text); font-size: 0.8rem; }
+        .sedes { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem; text-align: center; }
+        .sedes h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); color: var(--color-pompeyano); }
+        .sedes p { color: var(--color-bronce-text); margin-bottom: 2.5rem; }
+        .sedes li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem; text-align: left; padding: 1.1rem 0; border-top: 1px solid rgba(122,122,82,0.4); }
+        .sede-nombre { font-size: clamp(1.1rem, 3vw, 1.6rem); }
+        .sede-dato { font-size: 0.85rem; color: var(--color-bronce-text); }
+        .cierre { text-align: center; padding: 5rem 1.5rem 3rem; }
+        .cierre a { display: inline-block; font-size: 1.1rem; color: var(--color-pompeyano); border-bottom: 2px solid var(--color-pompeyano); padding-bottom: 0.25rem; }
 
         .main-header {
             background-color: rgba(245, 239, 227, 0.98);
@@ -784,7 +789,6 @@ const Slideshow = ({ first }) => {
   const h = React.createElement;
   const CDN = 'https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/';
   const slides = [
-    { src: first },
     { src: CDN + 'Funus/Monturque/2025/Funus011.webp', name: 'Fvnvs: Morir en la Antigua Roma', id: 75 },
     { src: CDN + 'Nvptiae_in_vicvs/Cordoba/2014/Nuptiae_Cordoba_2014_08.webp', name: 'Nupcias en la Antigüedad Tardía', id: 9 },
     { src: CDN + 'Mujer_villa/FA/2022/Mujer_villa_FA_22_11.webp', name: 'La mujer en la villa romana', id: 59 },
@@ -869,47 +873,53 @@ const PageHome = ({
     };
   }, [data]);
   const h = React.createElement;
-  const lugares = ['Museo Arqueológico de Sevilla', 'Museo Arqueológico de Córdoba', 'Museo de Antequera', 'Conjunto Arqueológico de Itálica', 'Villa romana de Fuente Álamo', 'MARQ (Alicante)', 'Tarraco Viva', 'Circo Máximo de Roma'];
-  const hoy = new Date();
-  hoy.setHours(0, 0, 0, 0);
-  const proximas = (Array.isArray(data.fasti) ? data.fasti : []).filter(e => parseDate(e.date) >= hoy).sort((x, y) => parseDate(x.date) - parseDate(y.date)).slice(0, 3);
-  const titulo = t => h("h2", { className: "font-cinzel text-2xl font-bold text-pompeyano mb-6" }, t);
-  const enlace = (href, t) => h("a", { href: href, className: "font-lato text-sm font-bold text-pompeyano underline" }, t);
-  return h("div", { className: "fade-in" },
-    h(Slideshow, { first: data.general.heroImageHome }),
-    h("div", { className: "max-w-5xl mx-auto px-6" },
-      h("h1", { className: "font-cinzel text-2xl md:text-4xl font-bold text-center mb-6" }, "Recreación histórica de la vida civil romana"),
-      h("p", { className: "max-w-3xl mx-auto text-lg md:text-xl leading-relaxed text-center mb-6" }, data.home.intro),
-      h("p", { className: "max-w-2xl mx-auto italic text-center text-bronce-text mb-16" }, data.home.heroTitle),
-      proximas.length > 0 && h("section", { className: "mb-16" }, titulo("Próximas actividades"),
-        proximas.map(e => h("p", { key: e.id, className: "border-b border-bronce/30 py-3" }, h("strong", null, e.date), ". ", e.title, e.location.locality ? `, ${e.location.locality}` : ''))),
-      h("h2", { className: "font-cinzel text-2xl md:text-4xl font-bold text-center mb-4" }, "Una vida romana, de principio a fin")),
-    h("div", { className: "vida" }, [
-      ['Nacer', 'Dies lvstricvs', 'Mujer_villa/FA/2022/Mujer_villa_FA_22_07.webp', 55],
-      ['Casarse', 'Nvptiae', 'Festum/16_08_19/Festum_19_01.jpg', 5],
-      ['Celebrar', 'Convivivm', 'Heliogabalo/Cordoba/2024/Heliogabalo_CO_24_02.webp', 41],
-      ['Morir', 'Fvnvs', 'Funus/Monturque/2025/Funus016.webp', 75]
-    ].map(([verbo, latin, foto, id]) => {
-      const act = data.fasti.find(e => e.id === id);
-      return h("article", { key: verbo, className: "etapa" },
-        h("img", { src: 'https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/' + foto, alt: "", loading: "lazy" }),
-        h("div", { className: "etapa-texto" },
-          h("p", { className: "font-cinzel etapa-latin", lang: "la" }, latin),
-          h("h3", { className: "font-cinzel etapa-verbo" }, verbo),
-          act && h("p", { className: "mb-4" }, act.desc),
-          h("a", { href: `/activity/${encodeURIComponent(normalizeTitle(act ? act.title : latin))}` }, `Ver ${latin}`)));
-    })),
-    h("div", { className: "max-w-5xl mx-auto px-6 py-16 pilares" },
-      data.home.pilares.map(pilar => h("div", { key: pilar.title },
-        h("h2", { className: "font-cinzel text-xl font-bold text-pompeyano mb-3" }, pilar.title),
-        h("p", { className: "text-sm leading-relaxed mb-3" }, pilar.text),
-        enlace(`/${pilar.linkTo}`, pilar.linkTo === 'tabularium' ? 'Leer los artículos' : pilar.linkTo === 'imagina' ? 'Ver las galerías' : 'Ver las actividades')))),
-    h("section", { className: "bg-texto text-pergamino text-center py-16 px-6" },
-      h("h2", { className: "font-cinzel text-2xl font-bold mb-8" }, "Dónde hemos estado"),
-      h("ul", { className: "lugares font-cinzel" }, lugares.map(l => h("li", { key: l }, l)))),
-    h("section", { className: "bg-pompeyano text-white text-center py-16 px-6" },
-      h("h2", { className: "font-cinzel text-2xl font-bold mb-6" }, "¿Tienes un museo, yacimiento o evento?"),
-      h("a", { href: "/civitas", className: "cta font-cinzel font-bold" }, "Escríbenos")));
+  const CDN = 'https://cdn.jsdelivr.net/gh/ibidemrecreacion/ibidemrecreacion.github.io@main/assets/img/';
+  const fasti = Array.isArray(data.fasti) ? data.fasti : [];
+  const sedes = [
+    ['Circo Máximo', 'Roma', 'Circo Máximo'],
+    ['Museo Arqueológico', 'Sevilla', 'Sevilla Museo Arqueológico'],
+    ['Museo Arqueológico', 'Córdoba', 'Córdoba Museo arqueológico'],
+    ['Itálica', 'Santiponce', 'Santiponce'],
+    ['Museo de Antequera', 'Málaga', 'Museo de Antequera'],
+    ['Villa romana de Fuente Álamo', 'Puente Genil', 'Fuente Álamo'],
+    ['Tarraco Viva', 'Tarragona', 'Tarraco Viva'],
+    ['MARQ', 'Alicante', 'MARQ'],
+    ['Casa Árabe', 'Córdoba', 'Casa Árabe'],
+    ['Criptopórtico', 'Monturque', 'Monturque']
+  ].map(([nombre, ciudad, clave]) => {
+    const anos = fasti.filter(e => `${e.location.locality} ${e.location.place}`.includes(clave)).map(e => (e.date.match(/\d{4}/g) || []).pop()).filter(Boolean).sort();
+    const primero = anos[0], ultimo = anos[anos.length - 1];
+    return { nombre, ciudad, anos: primero === ultimo ? primero : `${primero} – ${ultimo}` };
+  }).filter(s => s.anos);
+  return h("div", { className: "fade-in portada" },
+    h("div", { className: "portada-pase" },
+      h(Slideshow, null),
+      h("div", { className: "portada-titular" },
+        h("p", { className: "font-lato" }, "Recreación histórica"),
+        h("h1", { className: "font-cinzel" }, "Del nacimiento a la muerte"))),
+    h("div", { className: "etapas" }, [
+      ['Nacer', 'Dies lvstricvs', 'Mujer_villa/FA/2022/Mujer_villa_FA_22_07.webp', 'Dies lvstricvs. Cómo nacer en Roma'],
+      ['Casarse', 'Nvptiae', 'Festum/16_08_19/Festum_19_01.jpg', 'NVPTIAE: EL RITVAL DEL MATRIMONIO'],
+      ['Celebrar', 'Convivivm', 'Heliogabalo/Cordoba/2024/Heliogabalo_CO_24_02.webp', 'CONVIVIVM'],
+      ['Morir', 'Fvnvs', 'Funus/Monturque/2025/Funus016.webp', 'FVNVS: EL RITO FUNERARIO']
+    ].map(([verbo, latin, foto, act]) => h("a", { key: verbo, href: `/activity/${encodeURIComponent(act)}`, className: "etapa" },
+      h("img", { src: CDN + foto, alt: "", loading: "lazy" }),
+      h("span", { className: "etapa-texto" },
+        h("span", { className: "font-cinzel etapa-verbo" }, verbo),
+        h("span", { className: "font-merriweather etapa-latin", lang: "la" }, latin))))),
+    h("figure", { className: "pepe" },
+      h("img", { src: data.general.heroImageHome, alt: "", loading: "lazy" }),
+      h("div", null,
+        h("blockquote", { className: "font-merriweather" }, data.home.heroTitle),
+        h("figcaption", { className: "font-cinzel" }, data.nostri.founder.name))),
+    h("section", { className: "sedes" },
+      h("h2", { className: "font-cinzel" }, "Nos han abierto sus puertas"),
+      h("p", { className: "font-lato" }, `${fasti.length} actividades desde 2014`),
+      h("ul", null, sedes.map(s => h("li", { key: s.nombre + s.ciudad },
+        h("span", { className: "font-cinzel sede-nombre" }, s.nombre),
+        h("span", { className: "font-lato sede-dato" }, `${s.ciudad} · ${s.anos}`))))),
+    h("section", { className: "cierre" },
+      h("a", { href: "/civitas", className: "font-cinzel" }, "Llévanos a tu museo")));
 };
 const PageNostri = ({
   data
@@ -943,7 +953,7 @@ const PageNostri = ({
   className: "font-lato text-xs text-bronce-text uppercase tracking-widest block mb-4"
 }, data.nostri.founder.years), React.createElement("p", {
   className: "text-texto italic text-sm leading-relaxed text-justify hyphens-auto"
-}, data.nostri.founder.desc)))));
+  }, data.nostri.founder.desc))), React.createElement("div", { className: "space-y-8" }, data.home.pilares.map(pilar => React.createElement("article", { key: pilar.title, className: "border-t border-bronce/30 pt-4" }, React.createElement("h3", { className: "font-cinzel text-xl font-bold text-pompeyano mb-2" }, pilar.title), React.createElement("p", { className: "text-sm leading-relaxed" }, pilar.text))))));
 const getCountdown = dateStr => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
