@@ -70,9 +70,7 @@
 
         .text-reading,
         .text-reading p {
-            text-align: justify;
-            hyphens: auto;
-            -webkit-hyphens: auto;
+            text-align: left;
             color: var(--color-texto);
         }
 
@@ -83,7 +81,7 @@
         a:hover { color: var(--color-pompeyano); }
 
         .nav-sub { display: none; }
-        @media (min-width: 1024px) {
+        @media (min-width: 768px) {
             .nav-sub { display: block; font-family: 'Lato', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0; text-transform: none; text-align: center; color: var(--color-bronce-text); }
         }
 
@@ -91,10 +89,10 @@
         .slide-on { animation: acercar 7s linear forwards; }
         @keyframes acercar { to { transform: scale(1.08); } }
         .pausado .slide { animation-play-state: paused; }
-        .pase-toggle { position: absolute; inset: 0; width: 100%; z-index: 1; color: #fff; font-size: 2.5rem; }
+        .pase-toggle { position: absolute; right: 1rem; bottom: 1rem; width: 2.75rem; height: 2.75rem; z-index: 4; display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(0,0,0,0.45); border-radius: 50%; }
         .pase-pie { z-index: 2; pointer-events: none; }
         .pase-pie a { pointer-events: auto; }
-        .pase-toggle:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+        .pase-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
         .portada-pase { position: relative; }
         .portada-pase section { margin-bottom: 0; }
         .portada-titular { position: absolute; inset: 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; color: #fff; background: rgba(0,0,0,0.35); }
@@ -123,8 +121,9 @@
 
         .main-header {
             background-color: rgba(245, 239, 227, 0.98);
-            border-bottom: 3px double var(--color-pompeyano);
-            padding: 1rem 0;
+            border-bottom: 1px solid rgba(154,42,42,0.35);
+            padding: 0.5rem 0;
+            box-shadow: none;
         }
 
         .card-ibidem {
@@ -212,15 +211,36 @@
         .toc-chevron { transition: transform 0.25s ease; }
         .toc-details[open] .toc-chevron { transform: rotate(90deg); }
 
+
+                                        @media (min-width:640px)  { .masonry-grid { --cols: 3 !important; } }
+                                        @media (min-width:1024px) { .masonry-grid { --cols: 4 !important; } }
+                                        .pin-card { break-inside:avoid; margin-bottom:10px; cursor:zoom-in; }
+                                        .pin-card img, .pin-card video { display:block; width:100%; height:auto;
+                                                        border-radius:10px; transition:transform 0.3s ease; }
+                                        .pin-card:hover img, .pin-card:hover video { transform:scale(1.02); }
+                                        .pin-card-media { position:relative; }
+
+        .logo-caja { display: block; width: 6.5rem; aspect-ratio: 3450 / 1720; overflow: hidden; }
+        .logo-caja img { width: 138.12%; max-width: none; margin: -38.7% 0 0 -20.72%; }
+        .logo-pie { width: 10rem; }
+        .nav-principal { gap: 1rem; align-items: center; }
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .logo-cabecera { width: 6rem; }
+            .nav-principal a { font-size: 0.75rem; letter-spacing: 0.05em; }
+        }
+        @media (min-width: 1024px) { .logo-cabecera { width: 8rem; } .nav-principal { gap: 2rem; } }
+        .pase-pie { padding-right: 4.5rem; }
+        .portada-titular p.portada-lugar { margin-top: 1rem; }
+        .copiar { display: block; margin: 1rem auto 0; font-size: 0.875rem; text-decoration: underline; color: var(--color-pompeyano); }
+
         /* Sistema común a todas las páginas */
         h1, h2, h3 { text-wrap: balance; }
         p { text-wrap: pretty; }
-        .main-header { border-bottom: 1px solid rgba(154,42,42,0.35); padding: 0.5rem 0; box-shadow: none; }
         .cabecera { text-align: center; padding: 3.5rem 1rem 0; margin-bottom: 3rem; }
         .cabecera h1 { font-size: clamp(1.9rem, 5vw, 3.25rem); line-height: 1.2; }
         .cabecera p { font-style: italic; color: var(--color-bronce-text); margin-top: 0.5rem; }
         .cabecera::after { content: ""; display: block; width: 3rem; height: 2px; margin: 1.5rem auto 0; background: var(--color-pompeyano); }
-        .text-reading, .text-reading p, main .text-justify { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+        main .text-justify { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
         article.max-w-4xl { border: 0; box-shadow: none; }
         article.max-w-4xl .text-reading section, .article-intro { max-width: 42rem; margin-left: auto; margin-right: auto; }
         .card-ibidem, .card-ibidem:hover { box-shadow: none; }
@@ -832,7 +852,7 @@ const Slideshow = ({ first }) => {
       className: "slide absolute inset-0 w-full h-full object-cover" + (i === idx || i === (idx + slides.length - 1) % slides.length ? " slide-on" : ""),
       style: { opacity: i === idx ? 1 : 0 }
     })),
-    h("button", { type: "button", className: "pase-toggle", onClick: () => setPaused(!paused), "aria-label": paused ? 'Reanudar el pase de imágenes' : 'Detener el pase de imágenes' }, paused && h("span", { "aria-hidden": "true" }, "▶")),
+    h("button", { type: "button", className: "pase-toggle", onClick: () => setPaused(!paused), "aria-label": paused ? 'Reanudar el pase de imágenes' : 'Detener el pase de imágenes' }, h(Icon, { path: paused ? "M8 5l11 7-11 7z" : "M9 5v14M15 5v14", size: 18 })),
     h("div", { className: "pase-pie absolute bottom-0 left-0 w-full p-6 pr-8 bg-gradient-to-t from-black/90 to-transparent flex justify-between items-baseline gap-4" },
       actual.name ? h("a", { key: idx, href: `/imagina/${actual.id}`, className: "fade-in font-cinzel text-lg md:text-2xl text-white" }, actual.name) : h("span")));
 };
@@ -904,7 +924,7 @@ const PageHome = ({
     ['Casa Árabe', 'Córdoba', 'Casa Árabe'],
     ['Criptopórtico', 'Monturque', 'Monturque']
   ].map(([nombre, ciudad, clave]) => {
-    const anos = fasti.filter(e => `${e.location.locality} ${e.location.place}`.includes(clave)).map(e => (e.date.match(/\d{4}/g) || []).pop()).filter(Boolean).sort();
+    const anos = fasti.filter(e => `${e.location.locality} ${e.location.place}`.toLowerCase().includes(clave.toLowerCase())).map(e => (e.date.match(/\d{4}/g) || []).pop()).filter(Boolean).sort();
     const primero = anos[0], ultimo = anos[anos.length - 1];
     return { nombre, ciudad, anos: primero === ultimo ? primero : `${primero} – ${ultimo}` };
   }).filter(s => s.anos);
@@ -913,7 +933,8 @@ const PageHome = ({
       h(Slideshow, null),
       h("div", { className: "portada-titular" },
         h("p", { className: "font-lato" }, "Recreación histórica"),
-        h("h1", { className: "font-cinzel" }, "Del nacimiento a la muerte"))),
+        h("h1", { className: "font-cinzel" }, "Del nacimiento a la muerte"),
+        h("p", { className: "font-lato portada-lugar" }, "Asociación cultural · Andalucía"))),
     h("div", { className: "etapas" }, [
       ['Nacer', 'Dies lvstricvs', 'Mujer_villa/FA/2022/Mujer_villa_FA_22_07.webp', 'Dies lvstricvs. Cómo nacer en Roma'],
       ['Casarse', 'Nvptiae', 'Festum/16_08_19/Festum_19_01.jpg', 'NVPTIAE: EL RITVAL DEL MATRIMONIO'],
@@ -1927,7 +1948,7 @@ const PageArticle = ({
       if (el) el.remove();
     };
   }, [id]);
-  if (!art) return null;
+  if (!art) return React.createElement(Page404, null);
   return React.createElement("article", {
     className: "max-w-4xl mx-auto bg-pergamino-light p-6 md:p-16 my-8 border border-bronce/10 shadow-sm fade-in"
   }, React.createElement("a", {
@@ -2541,15 +2562,7 @@ const PageImagina = ({
         columnGap: '10px',
         '--cols': 2
       }
-    }, React.createElement("style", null, `
-                                        @media (min-width:640px)  { .masonry-grid { --cols: 3 !important; } }
-                                        @media (min-width:1024px) { .masonry-grid { --cols: 4 !important; } }
-                                        .pin-card { break-inside:avoid; margin-bottom:10px; cursor:zoom-in; }
-                                        .pin-card img, .pin-card video { display:block; width:100%; height:auto;
-                                                        border-radius:10px; transition:transform 0.3s ease; }
-                                        .pin-card:hover img, .pin-card:hover video { transform:scale(1.02); }
-                                        .pin-card-media { position:relative; }
-                                    `), selected.images.map((img, i) => {
+    }, selected.images.map((img, i) => {
       const vid = isVideoSrc(img.src, img);
       return React.createElement("div", {
         key: i,
@@ -3221,6 +3234,7 @@ const Page404 = () => React.createElement("div", {
 const PageCivitas = ({
   data
 }) => {
+  const [copiado, setCopiado] = useState(false);
   return React.createElement("div", {
     className: "fade-in px-4 py-8 max-w-3xl mx-auto"
   }, React.createElement(SectionHeader, {
@@ -3238,7 +3252,11 @@ const PageCivitas = ({
   }, "Para cualquier consulta, propuesta de colaboración o solicitud de contacto, puede escribirnos directamente a nuestro correo electrónico."), React.createElement("a", {
     href: `mailto:${data.general.email}?subject=Consulta%20%E2%80%94%20Ibidem%20Recreaci%C3%B3n%20Hist%C3%B3rica`,
     className: "inline-block mt-8 bg-pompeyano text-white font-cinzel text-sm font-bold py-4 px-12 hover:bg-red-900 transition-colors tracking-widest"
-  }, "Enviar mensaje")), React.createElement("div", {
+  }, "Enviar mensaje"), React.createElement("button", {
+    type: "button",
+    className: "copiar font-lato",
+    onClick: () => navigator.clipboard && navigator.clipboard.writeText(data.general.email).then(() => setCopiado(true)).catch(() => {})
+  }, React.createElement("span", { "aria-live": "polite" }, copiado ? "Correo copiado" : "Copiar correo"))), React.createElement("div", {
     className: "mt-12 pt-8 border-t border-bronce/30 flex flex-col sm:flex-row justify-center gap-8 text-center"
   }, React.createElement("a", {
     href: `mailto:${data.general.email}`,
@@ -3317,7 +3335,7 @@ const App = () => {
     const handlePath = () => {
       const path = window.location.pathname;
       const parts = path.replace(/^\//, '').split('/');
-      const p = parts[0] || 'home';
+      const p = !parts[0] || parts[0] === 'index.html' ? 'home' : parts[0];
       const parsed = {};
       if (p === 'article' && parts[1]) parsed.id = parts[1];
       if (p === 'imagina' && parts[1]) {
@@ -3423,24 +3441,24 @@ const App = () => {
         const _crumbs = [{ name: 'Ibidem', url: _BASE + '/' }];
         if (page === 'article' && params.id) {
             const _art = data.tabularium.find(a => a.id == params.id);
-            _crumbs.push({ name: 'Archivum',   url: _BASE + '/tabularium' });
+            _crumbs.push({ name: 'Archivum', url: _BASE + '/tabularium' });
             if (_art) _crumbs.push({ name: _art.title, url: _BASE + '/article/' + _art.id });
         } else if (page === 'imagina' && params.id) {
             const _alb = (data.imagina || []).find(a => a.id == params.id);
-            _crumbs.push({ name: 'Imagina', url: _BASE + '/imagina' });
+            _crumbs.push({ name: 'Imagines', url: _BASE + '/imagina' });
             if (_alb) _crumbs.push({ name: _alb.eventTitle, url: _BASE + '/imagina/' + _alb.id });
         } else if (page === 'officina' && params.id) {
             const _off = (data.officina || []).find(a => a.id == params.id);
             _crumbs.push({ name: 'Officina', url: _BASE + '/officina' });
             if (_off) _crumbs.push({ name: _off.title, url: _BASE + '/officina/' + _off.id });
         } else if (page === 'activity' && params.title) {
-            _crumbs.push({ name: 'Fasti', url: _BASE + '/fasti' });
+            _crumbs.push({ name: 'Eventa', url: _BASE + '/fasti' });
             _crumbs.push({ name: params.title, url: _BASE + '/activity/' + encodeURIComponent(params.title) });
         } else if (page === 'nostri')     { _crumbs.push({ name: 'Nostri',     url: _BASE + '/nostri'     }); }
           else if (page === 'fasti')      { _crumbs.push({ name: 'Eventa',     url: _BASE + '/fasti'      }); }
           else if (page === 'imagina')    { _crumbs.push({ name: 'Imagines',   url: _BASE + '/imagina'    }); }
           else if (page === 'officina')   { _crumbs.push({ name: 'Officina',   url: _BASE + '/officina'   }); }
-          else if (page === 'tabularium') { _crumbs.push({ name: 'Tabularium', url: _BASE + '/tabularium' }); }
+          else if (page === 'tabularium') { _crumbs.push({ name: 'Archivum', url: _BASE + '/tabularium' }); }
           else if (page === 'civitas')    { _crumbs.push({ name: 'Contactus',  url: _BASE + '/civitas'    }); }
         if (_crumbs.length > 1) {
             const _bcTag = document.createElement('script');
@@ -3485,13 +3503,9 @@ const App = () => {
   }, React.createElement("a", {
     href: "/",
     className: "block py-1"
-  }, React.createElement("img", {
-    src: data.general.logoUrl,
-    alt: "Ibidem",
-    className: "h-14 md:h-20 w-auto"
-  })), React.createElement("nav", {
-    className: "hidden md:flex space-x-8"
-  }, NAV_ITEMS.map(item => React.createElement("a", {
+  }, React.createElement("span", { className: "logo-caja logo-cabecera" }, React.createElement("img", { src: data.general.logoUrl, alt: "Ibidem" }))), React.createElement("nav", {
+    className: "hidden md:flex nav-principal"
+  }, NAV_ITEMS.filter(item => item.key !== 'home').map(item => React.createElement("a", {
     key: item.key,
     href: item.key === 'home' ? '/' : `/${item.key}`,
     title: item.subtitle,
@@ -3531,7 +3545,7 @@ const App = () => {
     className: "font-lato normal-case font-normal text-xs tracking-normal text-bronce-text mt-1"
   }, item.subtitle)))), React.createElement("main", {
     id: "contenido-principal",
-    className: "flex-grow container mx-auto relative z-10",
+    className: page === 'home' ? "flex-grow relative z-10" : "flex-grow container mx-auto relative z-10",
     role: "main"
   }, page === 'home' && React.createElement(PageHome, {
     data: data
@@ -3557,16 +3571,12 @@ const App = () => {
     id: params.id
   }), page === 'civitas' && React.createElement(PageCivitas, {
     data: data
-  })), React.createElement("footer", {
+  }), !['home', 'nostri', 'fasti', 'activity', 'imagina', 'officina', 'tabularium', 'article', 'civitas'].includes(page) && React.createElement(Page404, null)), React.createElement("footer", {
     className: "bg-texto text-pergamino py-12 border-t-8 border-pompeyano mt-12 relative overflow-hidden",
     role: "contentinfo"
   }, React.createElement("div", {
     className: "container mx-auto px-6 text-center relative z-10"
-  }, React.createElement("img", {
-    src: data.general.logoUrl,
-    alt: "Ibidem Logo",
-    className: "h-16 mx-auto mb-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500"
-  }), React.createElement("div", {
+  }, React.createElement("span", { className: "logo-caja logo-pie mx-auto mb-8" }, React.createElement("img", { src: data.general.logoUrl, alt: "Ibidem", className: "opacity-50 grayscale hover:grayscale-0 transition-all duration-500" })), React.createElement("div", {
     className: "flex justify-center gap-8 mb-8"
   }, React.createElement("a", {
     href: data.general.facebook,
